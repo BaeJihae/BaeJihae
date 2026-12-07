@@ -1,0 +1,130 @@
+{
+  "generator": "scripts/draw-station-art.py",
+  "scale": 2,
+  "character": {
+    "frame": 128,
+    "framesPerRow": 4,
+    "rows": [
+      "walk_down",
+      "walk_left",
+      "walk_right",
+      "walk_up",
+      "work_down",
+      "work_up",
+      "idle_down"
+    ],
+    "list": [
+      {
+        "file": "chars/char_0.png",
+        "family": "claude-code"
+      },
+      {
+        "file": "chars/char_1.png",
+        "family": "claude-code"
+      },
+      {
+        "file": "chars/char_2.png",
+        "family": "claude-code"
+      },
+      {
+        "file": "chars/char_3.png",
+        "family": "claude-code"
+      },
+      {
+        "file": "chars/char_4.png",
+        "family": "codex"
+      },
+      {
+        "file": "chars/char_5.png",
+        "family": "codex"
+      },
+      {
+        "file": "chars/char_6.png",
+        "family": "codex"
+      },
+      {
+        "file": "chars/char_7.png",
+        "family": "codex"
+      }
+    ]
+  },
+  "fx": {
+    "file": "fx.png",
+    "size": 64,
+    "rows": [
+      "thinking",
+      "talking",
+      "reading",
+      "editing",
+      "searching",
+      "running",
+      "mcp",
+      "subagent",
+      "waiting",
+      "idle"
+    ]
+  },
+  "textures": {},
+  "props": {
+    "console": {
+      "file": "props/console.png",
+      "w": 128,
+      "h": 120,
+      "flat": false
+    },
+    "dish": {
+      "file": "props/dish.png",
+      "w": 112,
+      "h": 120,
+      "flat": false
+    },
+    "alarm": {
+      "file": "props/alarm.png",
+      "w": 112,
+      "h": 100,
+      "flat": false
+    },
+    "reactor": {
+      "file": "props/reactor.png",
+      "w": 120,
+      "h": 120,
+      "flat": false
+    },
+    "workbench": {
+      "file": "props/workbench.png",
+      "w": 224,
+      "h": 112,
+      "flat": false
+    },
+    "archive": {
+      "file": "props/archive.png",
+      "w": 224,
+      "h": 112,
+      "flat": false
+    },
+    "pod": {
+      "file": "props/pod.png",
+      "w": 144,
+      "h": 72,
+      "flat": false
+    },
+    "canister": {
+      "file": "props/canister.png",
+      "w": 72,
+      "h": 84,
+      "flat": false
+    },
+    "dock": {
+      "file": "props/dock.png",
+      "w": 88,
+      "h": 72,
+      "flat": false
+    },
+    "plant": {
+      "file": "props/plant.png",
+      "w": 72,
+      "h": 80,
+      "flat": false
+    }
+  }
+}

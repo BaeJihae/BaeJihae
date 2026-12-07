@@ -1,0 +1,33 @@
+{
+  "name": "agent-station",
+  "version": "0.1.0",
+  "description": "A cozy pixel-art space station where your AI coding agents (Claude Code, Codex) float around as astronauts, live.",
+  "type": "module",
+  "private": true,
+  "keywords": [
+    "claude-code",
+    "codex",
+    "ai-agents",
+    "space-station",
+    "pixel-art",
+    "visualization"
+  ],
+  "bin": {
+    "agent-station": "server/index.js",
+    "agent-station-client": "sync/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "demo": "node server/index.js --demo",
+    "client": "node sync/index.js",
+    "client:demo": "node sync/index.js --demo",
+    "cloud:dev": "npm --prefix cloud run dev",
+    "cloud:deploy": "npm --prefix cloud run deploy",
+    "test": "node --test test/*.test.js",
+    "art": "python3 scripts/draw-station-art.py"
+  },
+  "license": "MIT"
+}

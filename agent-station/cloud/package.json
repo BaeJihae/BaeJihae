@@ -1,0 +1,13 @@
+{
+  "name": "agent-station-cloud",
+  "private": true,
+  "type": "module",
+  "description": "The shared Agent Station on Cloudflare Workers.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.150.0"
+  }
+}

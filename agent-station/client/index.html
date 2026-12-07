@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Station</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+  <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo" aria-hidden="true">🛰️</span><b>Agent Station</b><small>우주정거장 에이전트 관제</small></div>
+    <span id="mission-clock" title="미션 경과 시간">T+00:00:00</span>
+    <div class="status"><span id="conn" class="dot off"></span><span id="conn-label">교신 연결 중</span></div>
+    <button id="sound-toggle" class="btn" type="button" aria-pressed="false">🔇 소리</button>
+    <button id="open-settings" class="btn">⚙ 로그 설정</button>
+  </header>
+  <main>
+    <section id="stage">
+      <canvas id="office" tabindex="0" aria-label="우주정거장 단면도"></canvas>
+      <div id="tooltip" class="glass" hidden></div>
+      <div id="empty" class="glass" hidden>
+        <span class="emoji" aria-hidden="true">🧑‍🚀</span>
+        <h2>정거장이 비어 있어요</h2>
+        <p>Claude Code나 Codex에서 작업을 시작하면 우주비행사가 에어록으로 들어옵니다.<br>
+          미리 보고 싶다면 <code>npm run demo</code>를 실행해 보세요.</p>
+      </div>
+      <div id="toast" class="glass" hidden></div>
+      <nav id="quick" aria-label="바로 열기">
+        <button id="quick-mission" class="quick glass" aria-haspopup="dialog" aria-keyshortcuts="1" title="미션 현황 (1)"><span aria-hidden="true">🪐</span>미션 현황<kbd>1</kbd></button>
+        <button id="quick-log" class="quick glass" aria-haspopup="dialog" aria-keyshortcuts="2" title="관제 로그 (2)"><span aria-hidden="true">📡</span>관제 로그<kbd>2</kbd></button>
+        <button id="quick-dock" class="quick glass" aria-haspopup="dialog" aria-keyshortcuts="3" title="도킹 정렬 (3)"><span aria-hidden="true">🚀</span>도킹 게임<kbd>3</kbd></button>
+      </nav>
+      <div class="map-tools">
+        <div class="zoom glass">
+          <button id="zoom-out" title="축소 (−)">−</button>
+          <span id="zoom-level">100%</span>
+          <button id="zoom-in" title="확대 (+)">+</button>
+          <button id="zoom-fit" title="정거장 전체 보기 (0)">⤢</button>
+        </div>
+        <canvas id="minimap" width="240" height="81" title="클릭한 곳으로 이동"></canvas>
+      </div>
+      <button id="near-action" hidden></button>
+      <div class="hint glass">사령관 이동 ←→ / AD · ↑↓ 사다리 · Space 상호작용 · 드래그로 이동 · 핀치로 확대 · 우주비행사를 눌러 활동 보기</div>
+    </section>
+    <aside>
+      <div id="detail" class="card" hidden></div>
+      <div class="card">
+        <h3>정거장 상태</h3>
+        <div id="stats">
+          <div class="busy"><b id="stat-busy">0</b><span>작업 중</span></div>
+          <div class="wait"><b id="stat-wait">0</b><span>응답 대기</span></div>
+          <div class="rest"><b id="stat-rest">0</b><span>휴식 중</span></div>
+        </div>
+      </div>
+      <div class="card roster-card">
+        <h3>탑승자 명단 <span id="count" class="count"></span></h3>
+        <ul id="roster"></ul>
+      </div>
+      <div class="card legend">
+        <h3>모듈 안내</h3>
+        <ul id="legend"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="dock-game" aria-labelledby="dock-heading">
+    <form method="dialog"><button class="close" aria-label="닫기">×</button></form>
+    <h2 id="dock-heading">🚀 도킹 정렬 도전</h2>
+    <p class="muted">셔틀이 초록 구간에 들어왔을 때 도킹하세요. 세 번 성공하면 완료!</p>
+    <div id="dock-track"><i>🚀</i></div>
+    <p id="dock-score" aria-live="polite"></p>
+    <div class="actions"><button id="dock-now" class="btn primary" autofocus>도킹!</button></div>
+  </dialog>
+
+  <dialog id="mission" aria-labelledby="mission-heading">
+    <form method="dialog"><button class="close" aria-label="닫기">×</button></form>
+    <h2 id="mission-heading">🪐 미션 현황</h2>
+    <p class="muted" id="mission-summary"></p>
+    <div class="mission-grid" id="mission-grid"></div>
+  </dialog>
+
+  <dialog id="control-log" aria-labelledby="log-heading">
+    <form method="dialog"><button class="close" aria-label="닫기">×</button></form>
+    <h2 id="log-heading">📡 관제 로그</h2>
+    <p class="muted">모든 우주비행사의 최근 교신을 시간순으로 보여 줍니다.</p>
+    <ol class="log" id="log-list"></ol>
+  </dialog>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>⚙ 로그 설정</h2>
+      <p class="muted">선택한 폴더에서 세션 로그를 읽습니다.</p>
+      <div id="agent-list"></div>
+      <label class="field">사령관 이름 <input id="user-name" type="text"></label>
+      <p id="settings-note" class="muted small"></p>
+      <div class="actions">
+        <button value="cancel" class="btn ghost">취소</button>
+        <button id="save-settings" value="save" class="btn primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="key-dialog">
+    <form method="dialog">
+      <h2>팀 키</h2>
+      <p class="muted">이 정거장은 팀이 함께 씁니다. 팀 키를 한 번 입력하면 이 브라우저에 저장됩니다.</p>
+      <label class="field">팀 키 <input id="team-key" type="password" autocomplete="current-password" required></label>
+      <p id="key-note" class="muted small"></p>
+      <div class="actions"><button value="ok" class="btn primary">정거장 열기</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
